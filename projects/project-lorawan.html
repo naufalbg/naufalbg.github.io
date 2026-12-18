@@ -1,516 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fault-Tolerant LoRaWAN Communication System - Naufal Bagas Ganefriady</title>
+    <title>Fault-Tolerant LoRaWAN Communication for Mining Early Warning Systems — Naufal Bagas Ganefriady</title>
+    <meta name="description" content="This design study investigates reliable communications for a landslide early warning system in a nickel mining environment. It considers redundant gateways, adaptive transmission, priority-based traffic, local buffering and alternative communication channels. The proposed architecture combines periodic sensor updates and event-triggered alerts. The report provides analytical estimates and design recommendations for remote operations, with experimental validation and field deployment remaining future work.">
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-color: #ffffff;
-            --bg-secondary: #f4f4f4;
-            --text-primary: #000000;
-            --text-secondary: #222222;
-            --accent-color: #b32a2a;
-            --border-color: #e0e0e0;
-            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --container-width: 800px;
-            --header-width: 1200px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-ui);
-            color: var(--text-primary);
-            background-color: var(--bg-color);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-         zoom: 0.8;}
-
-        a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        .main-header {
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            max-width: var(--header-width);
-            margin: 0 auto;
-        }
-
-        .header-left,
-        .header-right {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .header-right {
-            justify-content: flex-end;
-        }
-
-        .header-center {
-            flex: 2;
-            text-align: center;
-        }
-
-        .logo h1 {
-            font-family: var(--font-serif);
-            font-weight: 700;
-            font-size: 1.8rem;
-            letter-spacing: -0.01em;
-            color: var(--text-primary);
-        }
-
-        .header-link {
-            font-size: 0.85rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-secondary);
-        }
-
-        .header-link:hover {
-            color: var(--text-primary);
-        }
-
-        .subscribe-btn {
-            background-color: var(--text-primary);
-            color: #fff;
-            padding: 0.6rem 1.2rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-radius: 2px;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
-
-        .subscribe-btn:hover {
-            background-color: #333;
-            color: #fff;
-        }
-
-        .article-wrapper {
-            max-width: var(--container-width);
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        .article-category {
-            display: inline-block;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--accent-color);
-            margin-bottom: 1rem;
-        }
-
-        .article-title {
-            font-family: var(--font-serif);
-            font-size: 3rem;
-            line-height: 1.1;
-            margin-bottom: 2rem;
-            color: var(--text-primary);
-        }
-
-        .slider-container {
-            position: relative;
-            width: 100%;
-            margin-bottom: 3rem;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            overflow: hidden;
-            background: #fafafa;
-        }
-
-        .slider {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .slide {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-            height: 500px;
-        }
-
-        .slide img {
-            max-height: 100%;
-            max-width: 100%;
-            object-fit: contain;
-        }
-
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 10;
-            transition: background 0.2s;
-        }
-
-        .slider-btn:hover {
-            background: #fff;
-        }
-
-        .slider-prev {
-            left: 10px;
-        }
-
-        .slider-next {
-            right: 10px;
-        }
-
-        .article-content {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        .article-content p {
-            margin-bottom: 1.5rem;
-        }
-
-        .download-box {
-            margin-top: 3rem;
-            padding: 2rem;
-            background: var(--bg-secondary);
-            border-radius: 4px;
-            border: 1px solid var(--border-color);
-        }
-
-        .download-box h3 {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #fff;
-            background: var(--text-primary);
-            padding: 0.8rem 1.5rem;
-            border-radius: 2px;
-            transition: background 0.2s;
-        }
-
-        .download-btn:hover {
-            background: #333;
-        }
-
-        .main-footer {
-            background-color: #000;
-            color: #fff;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .footer-logo {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .footer-content p {
-            font-size: 0.85rem;
-            color: #888;
-        }
-
-        .article-content p:first-of-type::first-letter {
-            float: left;
-            font-size: 3.5rem;
-            line-height: 0.8;
-            padding-right: 0.5rem;
-            padding-top: 0.5rem;
-            font-family: var(--font-serif);
-            font-weight: 700;
-            color: var(--accent-color);
-        }
-
-        .article-content {
-            font-size: 1.15rem;
-            letter-spacing: -0.01em;
-        }
-
-        /* Project Sliders */
-        .slider-container {
-            position: relative;
-            width: 100%;
-            border-radius: 4px;
-            overflow: hidden;
-            background: #fafafa;
-        }
-
-        .slider {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .slide {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .slide img {
-            width: 100%;
-            object-fit: contain;
-            display: block;
-            max-height: 500px;
-            background: #f8f9fb;
-        }
-
-        .story-card .slide img {
-            max-height: 250px;
-            background: #f8f9fb;
-        }
-
-        .featured-story .slide img {
-            max-height: 500px;
-            background: #fafafa;
-        }
-
-        .article-content {
-            margin-top: 2rem;
-        }
-
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 10;
-            font-size: 0.8rem;
-            transition: background 0.2s;
-        }
-
-        .slider-btn:hover {
-            background: #fff;
-        }
-
-        .slider-prev {
-            left: 5px;
-        }
-
-        .slider-next {
-            right: 5px;
-        }
-
-
-        /* Page Transitions */
-        body {
-            animation: fadeIn 0.4s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        body.fade-out {
-            animation: fadeOut 0.4s ease-in-out forwards;
-        }
-
-        @keyframes fadeOut {
-            from {
-                opacity: 1;
-            }
-
-            to {
-                opacity: 0;
-            }
-        }
-    </style>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/designer.css">
 </head>
-
-<body>
+<body class="research-home portfolio-detail">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="main-header">
-        <div class="header-top">
-            <div class="header-left" style="display: flex; gap: 2rem; align-items: center;">
-                <a href="../index.html" class="logo" style="text-decoration: none; color: var(--text-primary);">
-                    <h1 style="font-size: 1.25rem;">Naufal Bagas Ganefriady</h1>
-                </a>
-                <a href="../index.html" class="header-link">← Back</a>
-            </div>
+        <nav class="header-top" aria-label="Primary">
+            <div class="header-left"><a class="logo" href="../index.html"><span class="logo-name">Naufal Bagas Ganefriady</span></a></div>
             <div class="header-right">
-                <a href="../about.html" class="header-link">About</a><a
-                    href="mailto:naufalbagasganefriady@mail.ugm.ac.id" class="subscribe-btn">Contact Me</a>
+                <a href="../index.html#projects" class="header-link" aria-current="location">Research</a>
+                <a href="../about.html" class="header-link">About</a>
+                <a href="https://www.linkedin.com/in/naufalbagasg" class="header-link" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:naufal.b.ganefriady@gmail.com" class="subscribe-btn">Contact</a>
             </div>
-        </div>
+        </nav>
     </header>
-
-    <main class="article-wrapper">
-        <span class="article-category" data-aos="fade-in">Network Architecture</span>
-        <h1 class="article-title" data-aos="fade-up">Fault-Tolerant LoRaWAN Communication System</h1>
-
-        <div class="slider-container" data-aos="fade-up" data-aos-delay="200" style="margin-bottom: 3rem;">
-            <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-            <div class="slider">
-                <div class="slide"><img src="../assets/images/LoraWAN-system/cover-lorawan.png" alt="Project Image">
-                </div>
-                <div class="slide"><img src="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.44.49.png"
-                        alt="Project Image"></div>
-                <div class="slide"><img src="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.45.04.png"
-                        alt="Project Image"></div>
-            </div>
-            <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-        </div>
-
-        <div class="article-content" data-aos="fade-up" data-aos-delay="300">
-            <p>This project started from an engineering problem that I found particularly relevant to mining operations:
-                an Early Warning System is only useful if its sensor data can reliably reach the people responsible for
-                responding to an emergency.</p>
-
-            <p>Rather than focusing on the sensor layer itself, I focused on the communication layer of a landslide
-                Early Warning System for a nickel mining environment.</p>
-
-            <p>The objective was to design a communication architecture capable of continuing to operate even when
-                individual nodes fail or the primary internet connection becomes unavailable. The project was developed
-                as a technical design and recommendation rather than a field-validated implementation.</p>
-        </div>
-
-        <div class="download-box" data-aos="zoom-in" data-aos-delay="100">
-            <h3>Read the full paper</h3>
-            <p style="margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 0.95rem;">Download the original
-                PDF to view the complete methodology, results, and architectural details.</p>
-            <a href="../assets/pdfs/Design of a Fault-Tolerant LoRaWAN Communication System for a Mining Early Warning System.pdf"
-                download class="download-btn">
-                Download PDF
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="margin-left: 8px;">
-                    <path
-                        d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
-                    <path
-                        d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
-                </svg>
-            </a>
+    <main class="content-wrapper detail-page" id="main-content" tabindex="-1">
+<nav class="detail-breadcrumb" aria-label="Breadcrumb"><a href="../index.html#projects">Research &amp; Projects</a><span aria-hidden="true">/</span><span>Industrial IoT &amp; Communication</span></nav>
+        <div class="detail-layout">
+            <aside class="detail-toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#abstract" aria-current=location>Abstract</a></li><li><a href="#introduction">Introduction</a></li><li><a href="#architecture">Network architecture</a></li><li><a href="#strategy">Adaptive data transmission</a></li><li><a href="#evaluation">Modeled behavior and validation plan</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#source">Project source</a></li></ul></nav></aside>
+            <article class="detail-reading">
+                <header class="detail-heading">
+                    <div class="detail-kicker"><span class="research-type">Technical research paper</span><span>2025</span></div>
+                    <h1>Fault-Tolerant LoRaWAN Communication for Mining Early Warning Systems</h1>
+                    <p class="detail-byline">Naufal Bagas Ganefriady</p>
+                    <p class="detail-affiliation">Universitas Gadjah Mada</p>
+                    <div class="detail-actions"><a href="../assets/pdfs/Design%20of%20a%20Fault-Tolerant%20LoRaWAN%20Communication%20System%20for%20a%20Mining%20Early%20Warning%20System.pdf" download class="detail-primary">Download PDF <span aria-hidden="true">↓</span></a><a href="../assets/pdfs/Design%20of%20a%20Fault-Tolerant%20LoRaWAN%20Communication%20System%20for%20a%20Mining%20Early%20Warning%20System.pdf" target="_blank" rel="noopener" class="detail-secondary">Read original <span aria-hidden="true">↗</span></a></div>
+                </header>
+                <section id="abstract" class="detail-section"><h2>Abstract</h2><p>This design study investigates reliable communications for a landslide early warning system in a nickel mining environment. It considers redundant gateways, adaptive transmission, priority-based traffic, local buffering and alternative communication channels. The proposed architecture combines periodic sensor updates and event-triggered alerts. The report provides analytical estimates and design recommendations for remote operations, with experimental validation and field deployment remaining future work.</p></section>
+                <section id="introduction" class="detail-section">
+                    <h2><span class="section-number">1.</span> Introduction</h2>
+                    <p>An early warning system depends on the ability of remote sensor nodes to deliver measurements and alerts to an operator. Mining environments motivate the study of long-range radio coverage, node and gateway failures, power constraints and intermittent backhaul. The project focuses on the communications layer, including design decisions that affect delivery reliability and recovery.</p>
+                </section>
+                <section id="architecture" class="detail-section">
+                    <h2><span class="section-number">2.</span> Network architecture</h2>
+                    <p>The report evaluates star, bus and mesh arrangements and recommends redundant coverage. It proposes low-power LoRa sensor nodes, RAK7249 gateways, LTE or fiber backhaul, and local storage. A supplementary multi-hop routing concept is described for relaying traffic when links fail. Its compatibility with standard LoRaWAN and the proposed hardware needs to be resolved in an implementation design.</p>
+                    <p>The radio link budget is estimated using transmit power, antenna gains and losses. The study also discusses spreading factor, throughput and coverage trade-offs.</p>
+                    <figure class="detail-equation"><div class="equation-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Simplified radio link budget"><mrow><msub><mi>P</mi><mtext>rx</mtext></msub><mo>=</mo><msub><mi>P</mi><mtext>tx</mtext></msub><mo>+</mo><msub><mi>G</mi><mtext>tx</mtext></msub><mo>+</mo><msub><mi>G</mi><mtext>rx</mtext></msub><mo>−</mo><msub><mi>L</mi><mtext>fs</mtext></msub></mrow></math></div><figcaption>Simplified radio link budget. Receive power is expressed in dBm, antenna gains in dBi and free-space path loss in dB. Additional site-specific losses must be included in practical calculations.</figcaption></figure>
+                    <figure class="detail-figure"><a class="detail-figure-link" href="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.44.49.png" target="_blank" rel="noopener"><img src="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.44.49.png" alt="Communication topology, link-budget discussion and routing design." width="1178" height="1540" loading="lazy" decoding="async"></a><figcaption>Figure 1. Communication topology, link-budget discussion and routing design.</figcaption></figure>
+                </section>
+                <section id="strategy" class="detail-section">
+                    <h2><span class="section-number">3.</span> Adaptive data transmission</h2>
+                    <p>The proposed traffic policy separates routine sensor observations from urgent alerts. Routine traffic is generated approximately every 15 minutes, while event-triggered messages are intended for immediate transmission. Priority queues and backhaul-dependent throttling are used to allocate communication resources. Buffering is designed to retain measurements during an outage and upload them later using sequencing and retries.</p>
+                    <div class="detail-table-wrap"><table class="detail-table"><caption>Three priority levels specified in the technical design.</caption><thead><tr><th scope="col">Priority</th><th scope="col">Traffic</th><th scope="col">Proposed policy</th></tr></thead><tbody><tr><th scope=row>P1</th><td>Critical alerts</td><td>Acknowledged delivery and retries</td></tr><tr><th scope=row>P2</th><td>Node health</td><td>Periodic updates, QoS 1</td></tr><tr><th scope=row>P3</th><td>Routine sensing</td><td>Periodic updates; throttle or pause</td></tr></tbody></table></div>
+                    <p>The fallback concept considers GSM/SMS, a separate radio link, and a local alarm after communication attempts have failed. Actual timing, retry limits and alarm behavior require engineering verification against site-specific response requirements.</p>
+                </section>
+                <section id="evaluation" class="detail-section">
+                    <h2><span class="section-number">4.</span> Modeled behavior and validation plan</h2>
+                    <p>The report estimates packet-loss-dependent alert delivery latency and contrasts synchronous and asynchronous communication. It proposes acknowledged traffic for urgent messages and asynchronous transmission for ordinary monitoring. The delay plot presents modeled estimates for the design. Field measurements remain future work.</p>
+                    <p>A future validation can compare packet delivery ratio, alert latency distributions, outage recovery time, throughput and energy consumption across defined failure scenarios.</p>
+                    <figure class="detail-equation"><div class="equation-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Proposed packet delivery ratio metric"><mrow><mi>PDR</mi><mo>=</mo><mfrac><msub><mi>N</mi><mtext>received</mtext></msub><msub><mi>N</mi><mtext>sent</mtext></msub></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></mrow></math></div><figcaption>Proposed packet delivery ratio metric. The evaluation should specify unique messages, retries and the observation interval before calculating delivery performance.</figcaption></figure>
+                    <figure class="detail-figure"><a class="detail-figure-link" href="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.45.04.png" target="_blank" rel="noopener"><img src="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.45.04.png" alt="Modeled communication behavior and projected delay under packet-loss scenarios." width="1190" height="1546" loading="lazy" decoding="async"></a><figcaption>Figure 2. Modeled communication behavior and projected delay under packet-loss scenarios.</figcaption></figure>
+                </section>
+                <section id="conclusion" class="detail-section">
+                    <h2><span class="section-number">5.</span> Conclusion</h2>
+                    <p>The report establishes a technical design direction for resilient mining communications and defines the role of redundancy, buffering and priority management. The modeled findings offer a starting point for prototype evaluation. A hardware and network test plan, routing compatibility review and measurements under realistic attenuation are necessary to characterize practical reliability.</p>
+                </section>
+                <section id="source" class="detail-section detail-source"><h2>Project source</h2><p>Technical design paper, Sections II–IX and Tables I–VI.</p><p><a href="../assets/pdfs/Design%20of%20a%20Fault-Tolerant%20LoRaWAN%20Communication%20System%20for%20a%20Mining%20Early%20Warning%20System.pdf" target="_blank" rel="noopener">Read the original project document (PDF) ↗</a></p></section>
+            </article>
+            <aside class="detail-side" aria-label="Project materials">
+                <div class="detail-side-block"><h2>Original document</h2><a class="detail-document" href="../assets/pdfs/Design%20of%20a%20Fault-Tolerant%20LoRaWAN%20Communication%20System%20for%20a%20Mining%20Early%20Warning%20System.pdf" target="_blank" rel="noopener"><img src="../assets/images/research-previews/lorawan.webp" alt="Preview of original project document" width="348" height="451" decoding="async"></a><a class="detail-secondary" href="../assets/pdfs/Design%20of%20a%20Fault-Tolerant%20LoRaWAN%20Communication%20System%20for%20a%20Mining%20Early%20Warning%20System.pdf" download>Download PDF ↓</a></div>
+                <div class="detail-side-block"><h2>Project figures (3)</h2><div class="detail-figure-grid"><figure><a class="detail-thumb" href="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.44.49.png" target="_blank" rel="noopener"><img src="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.44.49.png" alt="Communication topology, link-budget discussion and routing design." width="1178" height="1540" loading="lazy" decoding="async"></a><figcaption>Figure 1</figcaption></figure><figure><a class="detail-thumb" href="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.45.04.png" target="_blank" rel="noopener"><img src="../assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.45.04.png" alt="Modeled communication behavior and projected delay under packet-loss scenarios." width="1190" height="1546" loading="lazy" decoding="async"></a><figcaption>Figure 2</figcaption></figure><figure><a class="detail-thumb" href="../assets/images/LoraWAN-system/cover-lorawan.png" target="_blank" rel="noopener"><img src="../assets/images/LoraWAN-system/cover-lorawan.png" alt="Original report overview." width="1340" height="968" loading="lazy" decoding="async"></a><figcaption>Figure 3</figcaption></figure></div></div>
+                <div class="detail-side-block detail-project-info"><h2>Project information</h2><dl><dt>Field</dt><dd>Industrial IoT &amp; Communication</dd><dt>Type</dt><dd>Technical research paper</dd><dt>Context</dt><dd>2025</dd></dl></div>
+            </aside>
         </div>
     </main>
-
     <footer class="main-footer">
-        <div class="footer-content">
-            <div class="footer-logo">N. B. Ganefriady</div>
-            <p>&copy; 2026 Naufal Bagas Ganefriady. All rights reserved.</p>
-        </div>
+        <div class="footer-content"><span class="footer-logo">N. B. Ganefriady</span><p>&copy; 2026 Naufal Bagas Ganefriady. All rights reserved.</p></div>
     </footer>
-
-    <script>
-        function moveSlide(direction) {
-            const slider = document.getElementById('imageSlider');
-            const slideWidth = slider.clientWidth;
-            slider.scrollBy({ left: direction * (slideWidth + 10), behavior: 'smooth' });
-        }
-    </script>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 50
-        });
-    </script>
-
-    <script>
-        // Page Transitions
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('a').forEach(link => {
-                if (link.hostname === window.location.hostname && link.target !== "_blank" && !link.href.includes('#')) {
-                    link.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        const target = this.href;
-                        document.body.classList.add('fade-out');
-                        setTimeout(() => {
-                            window.location.href = target;
-                        }, 350);
-                    });
-                }
-            });
-        });
-    </script>
-
+    <script src="../assets/designer.js"></script>
+    <script src="../assets/research-detail.js"></script>
 </body>
-
 </html>

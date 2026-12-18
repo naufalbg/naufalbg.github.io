@@ -1,1156 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naufal Bagas Ganefriady — Academic Portfolio</title>
+    <title>Naufal Bagas Ganefriady — Digital Repository</title>
+    <meta name="description" content="Research and engineering portfolio of Naufal Bagas Ganefriady, focused on intelligent systems, industrial instrumentation and digital transformation.">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        rel="stylesheet">
-
-    <style>
-        /* Base Reset & Variables */
-        :root {
-            --bg-color: #ffffff;
-            --bg-secondary: #f4f4f4;
-            --text-primary: #111111;
-            --text-secondary: #555555;
-            --accent-color: #b32a2a;
-            /* elegant editorial red */
-            --border-color: #e0e0e0;
-
-            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-serif: 'Playfair Display', Georgia, serif;
-
-            --container-width: 1200px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-ui);
-            color: var(--text-primary);
-            background-color: var(--bg-color);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            zoom: 0.8;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        /* Header */
-        .main-header {
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            max-width: var(--container-width);
-            margin: 0 auto;
-            padding: 0 2rem;
-            margin: 0 auto;
-        }
-
-        .header-left,
-        .header-right {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .header-right {
-            justify-content: flex-end;
-        }
-
-        .date-display {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: 500;
-        }
-
-        .header-center {
-            flex: 2;
-            text-align: center;
-        }
-
-        .logo h1 {
-            font-family: var(--font-serif);
-            font-weight: 700;
-            font-size: 1.8rem;
-            letter-spacing: -0.01em;
-            color: var(--text-primary);
-        }
-
-        .header-link {
-            font-size: 0.85rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-secondary);
-        }
-
-        .header-link:hover {
-            color: var(--text-primary);
-        }
-
-        .subscribe-btn {
-            background-color: var(--text-primary);
-            color: #fff;
-            padding: 0.6rem 1.2rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-radius: 2px;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
-
-        .subscribe-btn:hover {
-            background-color: #333;
-            color: #fff;
-        }
-
-        /* Category Nav */
-        .category-nav {
-            border-top: 1px solid var(--border-color);
-            padding: 0.8rem 0;
-            display: none;
-        }
-
-        @media (min-width: 768px) {
-            .category-nav {
-                display: block;
-            }
-        }
-
-        .category-nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-            max-width: var(--container-width);
-            margin: 0 auto;
-            padding: 0 2rem;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-
-        .category-nav a {
-            font-size: 0.8rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-secondary);
-            position: relative;
-        }
-
-        .category-nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background-color: var(--text-primary);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.3s ease;
-        }
-
-        .category-nav a:hover {
-            color: var(--text-primary);
-        }
-
-        .category-nav a:hover::after {
-            transform: scaleX(1);
-            transform-origin: left;
-        }
-
-        /* Main Content */
-        .content-wrapper {
-            max-width: var(--container-width);
-            margin: 0 auto;
-            padding: 0 2rem;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-
-        .category-tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--accent-color);
-            margin-bottom: 0.75rem;
-        }
-
-        /* Hero Section */
-        .hero-section {
-            margin-bottom: 5rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 4rem;
-        }
-
-        .featured-story {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        @media (min-width: 900px) {
-            .featured-story {
-                grid-template-columns: 1fr 1fr;
-                gap: 4rem;
-            }
-        }
-
-        .featured-image {
-            overflow: hidden;
-            border-radius: 4px;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-
-
-
-
-        .featured-image img {
-            width: 100%;
-            height: auto;
-            max-height: 500px;
-            object-fit: contain;
-            border: 1px solid var(--border-color);
-            padding: 10px;
-        }
-
-        .featured-title {
-            font-family: var(--font-serif);
-            font-size: 3rem;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            color: var(--text-primary);
-        }
-
-        .featured-excerpt {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-
-        /* Section Titles */
-        .section-title {
-            font-family: var(--font-ui);
-            font-size: 1.25rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 2.5rem;
-            border-bottom: 2px solid var(--text-primary);
-            padding-bottom: 0.5rem;
-            display: inline-block;
-        }
-
-        /* Top Stories Grid */
-        .top-stories {
-            margin-bottom: 4rem;
-        }
-
-        .story-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem 2rem;
-        }
-
-        @media (min-width: 600px) {
-            .story-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .story-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .story-card {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            height: 100%;
-        }
-
-        .card-image {
-            aspect-ratio: 16/10;
-            overflow: hidden;
-            border-radius: 2px;
-            border: 1px solid var(--border-color);
-        }
-
-        .card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            transition: transform 0.5s ease;
-        }
-
-        .story-card:hover .card-image img {
-            transform: scale(1.05);
-        }
-
-        .card-content {
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .card-title {
-            font-family: var(--font-serif);
-            font-size: 1.4rem;
-            line-height: 1.3;
-            margin-bottom: 0.5rem;
-        }
-
-        .card-excerpt {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-
-
-
-            overflow: hidden;
-        }
-
-        .card-action {
-            margin-top: auto;
-            padding-top: 1rem;
-        }
-
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-primary);
-            border-bottom: 1px solid var(--text-primary);
-            padding-bottom: 2px;
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .download-btn:hover {
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        /* Editorial Picks */
-        .editorial-picks {
-            background-color: var(--bg-secondary);
-            padding: 4rem 0;
-            margin: 0 -2rem;
-        }
-
-        .editorial-container {
-            max-width: var(--container-width);
-            margin: 0 auto;
-            padding: 0 2rem;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-        }
-
-        @media (min-width: 768px) {
-            .editorial-container {
-                grid-template-columns: 1fr 2fr;
-            }
-        }
-
-        .editorial-header h3 {
-            font-family: var(--font-serif);
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .editorial-header p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-        }
-
-        .editorial-list {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .list-item {
-            display: flex;
-            gap: 1.5rem;
-            align-items: flex-start;
-        }
-
-        .list-num {
-            font-family: var(--font-serif);
-            font-size: 2.5rem;
-            font-style: italic;
-            color: var(--text-secondary);
-            line-height: 1;
-            opacity: 0.4;
-        }
-
-        .list-content h4 {
-            font-family: var(--font-ui);
-            font-size: 1.15rem;
-            font-weight: 600;
-            line-height: 1.4;
-            margin-bottom: 0.25rem;
-        }
-
-        .list-content p {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        /* Footer */
-        .main-footer {
-            background-color: #000;
-            color: #fff;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .footer-logo {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .footer-content p {
-            font-size: 0.85rem;
-            color: #888;
-        }
-
-        .footer-content a {
-            color: #fff;
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            .header-top {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .header-left,
-            .header-right {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .featured-title {
-                font-size: 2.2rem;
-            }
-
-            .list-item {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-        }
-
-        /* Project Sliders */
-        .slider-container {
-            position: relative;
-            width: 100%;
-            border-radius: 4px;
-            overflow: hidden;
-            background: #fafafa;
-        }
-
-        .slider {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .slide {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .slide img {
-            width: 100%;
-            object-fit: contain;
-            display: block;
-            max-height: 500px;
-            background: #f8f9fb;
-        }
-
-        .story-card .slide img {
-            max-height: 250px;
-            background: #f8f9fb;
-        }
-
-        .featured-story .slide img {
-            max-height: 500px;
-            background: #fafafa;
-        }
-
-        .article-content {
-            margin-top: 2rem;
-        }
-
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 10;
-            font-size: 0.8rem;
-            transition: background 0.2s;
-        }
-
-        .slider-btn:hover {
-            background: #fff;
-        }
-
-        .slider-prev {
-            left: 5px;
-        }
-
-        .slider-next {
-            right: 5px;
-        }
-
-        /* Profile Header */
-        .profile-header {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            align-items: center;
-            margin-bottom: 4rem;
-            padding-bottom: 3rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        @media (min-width: 768px) {
-            .profile-header {
-                grid-template-columns: 120px auto 1fr;
-            }
-        }
-
-        .profile-photo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            background: var(--bg-secondary);
-        }
-
-        .profile-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .profile-name-block {
-            padding-right: 2rem;
-        }
-
-        .profile-name {
-            font-family: var(--font-serif);
-            font-size: clamp(2rem, 3.5vw, 2.7rem);
-            font-weight: 500;
-            line-height: 1.15;
-            color: var(--text-primary);
-        }
-
-        .profile-divider {
-            width: 40px;
-            height: 2px;
-            background: var(--accent-color);
-            margin-top: 1rem;
-        }
-
-        .profile-education {
-            border-left: none;
-            padding-left: 0;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        @media (min-width: 768px) {
-            .profile-education {
-                border-left: 1px solid var(--border-color);
-                padding-left: 2.5rem;
-            }
-        }
-
-        .profile-education strong {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-
-        /* Page Transitions */
-        body {
-            animation: fadeIn 0.4s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        body.fade-out {
-            animation: fadeOut 0.4s ease-in-out forwards;
-        }
-
-        @keyframes fadeOut {
-            from {
-                opacity: 1;
-            }
-
-            to {
-                opacity: 0;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/designer.css">
 </head>
-
-<body>
-    <!-- Top Header -->
+<body class="research-home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="main-header">
-        <div class="header-top">
+        <nav class="header-top" aria-label="Primary">
             <div class="header-left">
-                <a href="index.html" class="logo" style="text-decoration: none; color: var(--text-primary);">
-                    <h1 style="font-size: 1.25rem;">Naufal Bagas Ganefriady</h1>
+                <a href="index.html" class="logo" aria-current="page">
+                    <span class="logo-name">Naufal Bagas Ganefriady</span>
                 </a>
             </div>
-
             <div class="header-right">
-
+                <a href="#projects" class="header-link" aria-current="location">Research</a>
                 <a href="about.html" class="header-link">About</a>
-                <a href="https://www.linkedin.com/in/naufalbagasg" target="_blank" class="header-link">LinkedIn</a>
-                <a href="mailto:naufalbagasganefriady@mail.ugm.ac.id" class="subscribe-btn">Contact</a>
+                <a href="https://www.linkedin.com/in/naufalbagasg" class="header-link" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:naufal.b.ganefriady@gmail.com" class="subscribe-btn">Contact</a>
             </div>
-        </div>
-
-
+        </nav>
     </header>
 
-    <main class="content-wrapper">
-
-
-
-
-
-
-        <!-- Hero Section (Featured Project) -->
-        <section class="hero-section">
-
-            <article class="featured-story">
-                <div class="featured-image">
-                    <div class="slider-container">
-                        <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-                        <div class="slider">
-                            <div class="slide"><img src="assets/images/Barren-land/slide-3.png" alt="Project Image">
-                            </div>
-                            <div class="slide"><img src="assets/images/Barren-land/cover-barren.png"
-                                    alt="Project Image"></div>
-                            <div class="slide"><img src="assets/images/Barren-land/slide-2.png" alt="Project Image">
-                            </div>
-                            <div class="slide"><img src="assets/images/Barren-land/slide-4.png" alt="Project Image">
-                            </div>
-                        </div>
-                        <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-                    </div>
-                </div>
-                <div class="featured-content">
-                    <span class="category-tag">Latest Project</span>
-                    <h2 class="featured-title">Barren Land Segmentation Pipeline Using SegFormer Variants and
-                        Mask2Former (on-going)</h2>
-                    <p class="featured-excerpt">A comprehensive approach for undergraduate final thesis about geospatial
-                        analysis instrumentation using state-of-the-art vision transformers to identify barren land from
-                        the DeepGlobe 2018 dataset. This project contrasts advanced transformer architectures like
-                        SegFormer Variants (B0,B2,B5) and Mask2Former.</p>
-                    <div style="margin-top: 1.5rem;">
-                        <a href="projects/project-barren.html" class="download-btn">
-                            Read Article
-                            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"
-                                style="margin-left: 4px;">
-                                <path fill-rule="evenodd"
-                                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
+    <main class="content-wrapper" id="main-content" tabindex="-1">
+        <section class="research-intro" aria-labelledby="page-title">
+            <h1 id="page-title">Digital Repository</h1>
+            <p><strong>I'm Naufal</strong>, an Electronics &amp; Instrumentation student working across intelligent systems, computer vision and industrial digital transformation.</p>
         </section>
 
-        <!-- Top Stories Grid (Projects & Papers) -->
-        <section class="top-stories" id="projects">
-            <h3 class="section-title">Research & Projects</h3>
-            <div class="story-grid">
-
-
-                <article class="story-card">
-                    <div class="card-image">
-                        <div class="slider-container">
-                            <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-                            <div class="slider">
-                                <div class="slide"><img src="assets/images/Landslide-mapping/cover-landslide.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/Landslide-mapping/Screenshot-2026-08-14-at-19.45.42.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/Landslide-mapping/Screenshot-2026-08-14-at-19.45.55.png"
-                                        alt="Project Image"></div>
-                            </div>
-                            <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <span class="category-tag">Computer Vision</span>
-                        <h4 class="card-title">Semantic Segmentation for Landslide Mapping Using U-Net</h4>
-                        <p class="card-excerpt">Developing a deep learning framework for automated landslide mapping
-                            using a U-Net segmentation architecture trained on the Landslide4Sense dataset. The
-                            model integrates multi-channel satellite information to improve the identification of
-                            landslide-prone regions.</p>
-                        <div class="card-action">
-                            <a href="projects/project-landslide.html" class="download-btn">
-                                Read Article
-                                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"
-                                    style="margin-left: 4px;">
-                                    <path fill-rule="evenodd"
-                                        d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <!-- Project 1 -->
-                <article class="story-card">
-                    <div class="card-image">
-                        <div class="slider-container">
-                            <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-                            <div class="slider">
-                                <div class="slide"><img src="assets/images/Valve-actuators/cover-valve.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/Valve-actuators/Screenshot-2026-08-14-at-19.46.33.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/Valve-actuators/Screenshot-2026-08-14-at-19.46.43.png"
-                                        alt="Project Image"></div>
-                            </div>
-                            <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <span class="category-tag">Control and Instrumentation</span>
-                        <h4 class="card-title">Advancements in Valve Actuator Technologies for Offshore Platforms</h4>
-                        <p class="card-excerpt">A comprehensive technical review of recent advancements in valve
-                            actuator technologies as applied to offshore platforms and subsea installations within the
-                            oil and gas industry.</p>
-                        <div class="card-action">
-                            <a href="projects/project-valve.html" class="download-btn">
-                                Read Article
-                                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"
-                                    style="margin-left: 4px;">
-                                    <path fill-rule="evenodd"
-                                        d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 3 -->
-                <article class="story-card">
-                    <div class="card-image">
-                        <div class="slider-container">
-                            <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-                            <div class="slider">
-                                <div class="slide"><img src="assets/images/Turtlebot-robot/cover-turtlebot.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/Turtlebot-robot/Screenshot-2026-08-14-at-19.43.16.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/Turtlebot-robot/Screenshot-2026-08-14-at-19.43.40.png"
-                                        alt="Project Image"></div>
-                            </div>
-                            <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <span class="category-tag">Robotics</span>
-                        <h4 class="card-title">Autonomous Disaster Response Robot Using TurtleBot3</h4>
-                        <p class="card-excerpt">An autonomous disaster response system developed on the TurtleBot3
-                            platform to navigate hazardous environments and detect emergency signals.</p>
-                        <div class="card-action">
-                            <a href="projects/project-turtlebot.html" class="download-btn">
-                                Read Article
-                                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"
-                                    style="margin-left: 4px;">
-                                    <path fill-rule="evenodd"
-                                        d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 4 -->
-                <article class="story-card">
-                    <div class="card-image">
-                        <div class="slider-container">
-                            <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-                            <div class="slider">
-                                <div class="slide"><img src="assets/images/LoraWAN-system/cover-lorawan.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.44.49.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/LoraWAN-system/Screenshot-2026-08-14-at-19.45.04.png"
-                                        alt="Project Image"></div>
-                            </div>
-                            <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <span class="category-tag">Network Architecture</span>
-                        <h4 class="card-title">Fault-Tolerant LoRaWAN Communication System</h4>
-                        <p class="card-excerpt">Design and implementation of a fault-tolerant LoRaWAN communication
-                            architecture specifically engineered for Early Warning Systems in mining environments.</p>
-                        <div class="card-action">
-                            <a href="projects/project-lorawan.html" class="download-btn">
-                                Read Article
-                                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"
-                                    style="margin-left: 4px;">
-                                    <path fill-rule="evenodd"
-                                        d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 5 -->
-                <article class="story-card">
-                    <div class="card-image">
-                        <div class="slider-container">
-                            <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-                            <div class="slider">
-                                <div class="slide"><img src="assets/images/Prefix-coding/cover-prefix.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img
-                                        src="assets/images/Prefix-coding/Screenshot-2026-08-14-at-19.47.38.png"
-                                        alt="Project Image"></div>
-                            </div>
-                            <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <span class="category-tag">Computer Science</span>
-                        <h4 class="card-title">Analysis of Prefix Front Coding</h4>
-                        <p class="card-excerpt">Technical analysis exploring the efficiency and implementation mechanics
-                            of the Prefix Front Coding algorithm for data compression.</p>
-                        <div class="card-action">
-                            <a href="projects/project-prefix.html" class="download-btn">
-                                Read Article
-                                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"
-                                    style="margin-left: 4px;">
-                                    <path fill-rule="evenodd"
-                                        d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 6 -->
-                <article class="story-card">
-                    <div class="card-image">
-                        <div class="slider-container">
-                            <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-                            <div class="slider">
-                                <div class="slide"><img src="assets/images/SVM/cover-svm.png" alt="Project Image"></div>
-                                <div class="slide"><img src="assets/images/SVM/Screenshot-2026-08-14-at-19.47.06.png"
-                                        alt="Project Image"></div>
-                                <div class="slide"><img src="assets/images/SVM/Screenshot-2026-08-14-at-19.47.16.png"
-                                        alt="Project Image"></div>
-                            </div>
-                            <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <span class="category-tag">Quadratic Programming</span>
-                        <h4 class="card-title">Gradient Projection Method in SVM Quadratic Programming</h4>
-                        <p class="card-excerpt">Investigation of the Gradient Projection Method as an efficient solver
-                            for the QP formulation of Support Vector Machines (SVM).</p>
-                        <div class="card-action">
-                            <a href="projects/project-svm.html" class="download-btn">
-                                Read Article
-                                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"
-                                    style="margin-left: 4px;">
-                                    <path fill-rule="evenodd"
-                                        d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="story-card" style="opacity: 0.85;">
-                    <div class="card-image"
-                        style="background: #f0f0f0; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; color: #888; font-weight: bold; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--border-color);">
-                        Coming Soon
-                    </div>
-                    <div class="card-content">
-                        <span class="category-tag">Oil and Gas Digital Transformation</span>
-                        <h4 class="card-title">Multivariate Fault Prognosis and Diagnostic Intelligence for Roteq Pump
-                            Systems: End-to-End Modeling with Advanced Algorithms</h4>
-                        <p class="card-excerpt"
-                            style="color: var(--accent-color); font-weight: 600; font-style: italic;">
-                            [ Coming Soon — Pending IP Approval ]
-                        </p>
-                        <div class="card-action">
-                            <span class="download-btn"
-                                style="background: #aaa; cursor: not-allowed; display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.5rem; color: #fff; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 2px;">
-                                Coming Soon
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
-
-
-            </div>
-        </section>
-
-        <!-- Editorial Picks (Education/Info) -->
-        <section class="editorial-picks"
-            style="padding: 4rem 0; border-top: 1px solid var(--border-color); margin-top: 4rem;">
-            <style>
-                .academic-grid {
-                    display: grid;
-                    grid-template-columns: 1fr;
-                    gap: 2rem;
-                    align-items: center;
-                    max-width: var(--container-width);
-                    margin: 0 auto;
-                    padding: 0 2rem;
-                }
-
-                .academic-edu {
-                    border-left: none;
-                    padding-left: 0;
-                }
-
-                @media (min-width: 768px) {
-                    .academic-grid {
-                        grid-template-columns: 120px 1fr 1.5fr;
-                        gap: 3rem;
-                    }
-
-                    .academic-edu {
-                        border-left: 1px solid var(--border-color);
-                        padding-left: 3rem;
-                    }
-                }
-
-                /* Page Transitions */
-                body {
-                    animation: fadeIn 0.4s ease-in-out;
-                }
-
-                @keyframes fadeIn {
-                    from {
-                        opacity: 0;
-                    }
-
-                    to {
-                        opacity: 1;
-                    }
-                }
-
-                body.fade-out {
-                    animation: fadeOut 0.4s ease-in-out forwards;
-                }
-
-                @keyframes fadeOut {
-                    from {
-                        opacity: 1;
-                    }
-
-                    to {
-                        opacity: 0;
-                    }
-                }
-            </style>
-            <div class="academic-grid">
-                <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin: 0 auto;">
-                    <img src="assets/images/profile.png" alt="Naufal Bagas Ganefriady"
-                        style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-                <div style="text-align: center; @media (min-width: 768px) { text-align: left; }">
-                    <h3
-                        style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--text-primary);">
-                        Academic Background</h3>
-                    <p style="font-size: 0.95rem; color: var(--text-secondary);">Foundations in Computer, Control
-                        Engineering and Digital Transformation</p>
-                    <div
-                        style="width: 40px; height: 2px; background: var(--accent-color); margin: 1rem auto 0; @media (min-width: 768px) { margin: 1rem 0 0; }">
-                    </div>
-                </div>
-                <div class="academic-edu">
-                    <div style="margin-bottom: 1.5rem;">
-                        <strong style="color: var(--text-primary); font-weight: 600; font-size: 1.05rem;">Computer
-                            Science & Communications Engineering</strong><br>
-                        <span style="font-size: 0.9rem; color: var(--text-secondary);">Waseda University, Tokyo,
-                            Japan</span>
-                    </div>
-                    <div>
-                        <strong style="color: var(--text-primary); font-weight: 600; font-size: 1.05rem;">Electronics &
-                            Instrumentation</strong><br>
-                        <span style="font-size: 0.9rem; color: var(--text-secondary);">Universitas Gadjah Mada,
-                            Yogyakarta, Indonesia</span>
+        <section class="research-imagery" aria-label="Research imagery">
+            <div class="research-roll-viewport">
+                <div class="research-roll-track">
+                    <div class="research-roll-group">
+                        <figure>
+                            <img src="assets/images/research-roll/geospatial.webp" alt="Landsat image of Cerro Verde mine" width="640" height="360" decoding="async">
+                            <figcaption>Earth observation <a href="https://commons.wikimedia.org/wiki/File:Cerro_Verde_mine_Peru.jpg" target="_blank" rel="noopener">NASA Landsat 8</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/barren.webp" alt="Crop of model segmentation results" width="640" height="360" decoding="async">
+                            <figcaption>Barren land segmentation <a href="projects/project-barren.html">Project</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/mixffn.webp" alt="Annotated SegFormer-B0 decoder and Mix-FFN optimization architecture" width="640" height="360" decoding="async">
+                            <figcaption>SegFormer-B0 optimization <a href="projects/project-mixffn.html">Project</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/offshore.webp" alt="Shell Perdido offshore production platform" width="640" height="360" decoding="async">
+                            <figcaption>Offshore operations <a href="https://commons.wikimedia.org/wiki/File:Shell_Perdido_deepwater_offshore_production_platform_(51115227891).jpg" target="_blank" rel="noopener">BSEE</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/pump.webp" alt="Model forecast and actual motor bearing temperature" width="640" height="360" decoding="async">
+                            <figcaption>Pump fault prognosis <a href="projects/project-pump.html">Project</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/valve.webp" alt="Pneumatic valve actuator" width="640" height="360" decoding="async">
+                            <figcaption>Industrial instrumentation <a href="https://commons.wikimedia.org/wiki/File:Pneumatically_actuated_Shutdown_valve.jpg" target="_blank" rel="noopener">Bizzy Whizz</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/turtlebot.webp" alt="Crop of TurtleBot3 perception simulation" width="640" height="360" decoding="async">
+                            <figcaption>Robot perception <a href="projects/project-turtlebot.html">Project</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/landslide.webp" alt="Crop of landslide segmentation prediction visualization" width="640" height="360" decoding="async">
+                            <figcaption>Landslide mapping <a href="projects/project-landslide.html">Project</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/navigation.webp" alt="Crop of TurtleBot3 navigation map" width="640" height="360" decoding="async">
+                            <figcaption>Robot navigation <a href="projects/project-turtlebot.html">Project</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/research-roll/lorawan.webp" alt="Crop of communication system modeling excerpt" width="640" height="360" decoding="async">
+                            <figcaption>Communication reliability <a href="projects/project-lorawan.html">Project</a></figcaption>
+                        </figure>
                     </div>
                 </div>
             </div>
+            <div class="research-roll-controls"><button type="button" id="roll-toggle" aria-pressed="false" hidden>Pause gallery</button></div>
         </section>
 
+        <div class="research-layout">
+            <aside class="research-sidebar" aria-labelledby="fields-title">
+                <h2 id="fields-title">Research fields</h2>
+                <div class="research-filters" role="group" aria-label="Filter projects by research field">
+                    <button class="research-filter" type="button" data-filter="all" aria-pressed="true">All projects <span>9</span></button>
+                    <button class="research-filter" type="button" data-filter="geospatial" aria-pressed="false">AI &amp; Geospatial Vision <span>3</span></button>
+                    <button class="research-filter" type="button" data-filter="robotics" aria-pressed="false">Robotics &amp; Autonomous Systems <span>1</span></button>
+                    <button class="research-filter" type="button" data-filter="iot" aria-pressed="false">Industrial IoT &amp; Communication <span>1</span></button>
+                    <button class="research-filter" type="button" data-filter="industrial" aria-pressed="false">Industrial Instrumentation &amp; Asset Intelligence <span>2</span></button>
+                    <button class="research-filter" type="button" data-filter="computational" aria-pressed="false">Computational Science &amp; Algorithms <span>2</span></button>
+                </div>
+            </aside>
+            <section class="research-section" id="projects" aria-labelledby="projects-title">
+                <div class="research-section__heading">
+                    <h2 id="projects-title">Research &amp; Projects</h2>
+                    <div class="research-toolbar">
+                        <p id="project-count" aria-live="polite">9 projects</p>
+                        <label class="research-sort">
+                            <span>Sort by</span>
+                            <select id="project-sort">
+                                <option value="featured">Portfolio order</option>
+                                <option value="field">Field</option>
+                                <option value="newest">Newest</option>
+                                <option value="title">Title A–Z</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="research-grid">
+                    <article class="research-card" aria-labelledby="title-mixffn" data-field="geospatial" data-year="2026">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-mixffn"><a href="projects/project-mixffn.html">Decoder Width and Mix-FFN Capacity in SegFormer-B0 for Efficient Latency</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Research Project</span>
+                                    <span class="research-context">UGM · 2026</span>
+                                </div>
+                                <p class="research-field">Geospatial AI &amp; Computer Vision</p>
+                                <p class="research-summary">Controlled decoder-width and Mix-FFN reductions explore SegFormer-B0's accuracy, median latency and INT8 model storage.</p>
+                            </div>
+                            <a class="research-preview" href="assets/pdfs/Decoder%20Width%20and%20Mix-FFN%20Capacity%20in%20SegFormer-B0%20for%20Efficient%20Latency%20-%20Thesis%20Extract.pdf" target="_blank" rel="noopener" aria-label="Preview selected thesis pages for Decoder Width and Mix-FFN Capacity in SegFormer-B0 for Efficient Latency">
+                                <img src="assets/images/research-previews/mixffn.webp" alt="Preview of the selected architecture optimization thesis pages" width="506" height="716" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-mixffn.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/Decoder%20Width%20and%20Mix-FFN%20Capacity%20in%20SegFormer-B0%20for%20Efficient%20Latency%20-%20Thesis%20Extract.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+
+                    <article class="research-card" aria-labelledby="title-barren" data-field="geospatial" data-year="2026">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-barren"><a href="projects/project-barren.html">Barren Land Segmentation Using SegFormer and Mask2Former</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Thesis Research</span>
+                                    <span class="research-context">UGM / Waseda University · 2026</span>
+                                </div>
+                                <p class="research-field">Geospatial AI &amp; Computer Vision</p>
+                                <p class="research-summary">Benchmarking vision transformers on DeepGlobe satellite imagery, with INT8 quantization for efficient inference.</p>
+                            </div>
+                            <a class="research-preview" href="assets/pdfs/Barren%20Land%20Semantic%20Segmentation%20Pipeline%20Using%20SegFormer%20Variants%20and%20Mask2Former%20on%20DeepGlobe%202018%20Dataset.pdf" target="_blank" rel="noopener" aria-label="Preview document for Barren Land Segmentation Using SegFormer and Mask2Former">
+                                <img src="assets/images/research-previews/barren.webp" alt="Preview of the project document" width="319" height="450" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-barren.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/Barren%20Land%20Semantic%20Segmentation%20Pipeline%20Using%20SegFormer%20Variants%20and%20Mask2Former%20on%20DeepGlobe%202018%20Dataset.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+
+                    <article class="research-card" aria-labelledby="title-pump" data-field="industrial" data-year="2026">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-pump"><a href="projects/project-pump.html">Multivariate Fault Prognosis and Diagnostic Intelligence for Roteq Pump Systems</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Industrial Project</span>
+                                    <span class="research-context">Pertamina Hulu Rokan · 2026</span>
+                                </div>
+                                <p class="research-field">Industrial AI &amp; Asset Intelligence</p>
+                                <p class="research-summary">End-to-end predictive maintenance benchmarking of ARIMA, Random Forest, XGBoost and LSTM across 23 active pump sensors.</p>
+                            </div>
+                            <a class="research-preview" href="assets/pdfs/PAKAR%20-%20Comprehensive%20Predictive%20Maintenance%20Evaluation%20%28English%29.pdf" target="_blank" rel="noopener" aria-label="Preview English predictive maintenance technical report">
+                                <img src="assets/images/research-previews/pump.webp" alt="Cover of the English predictive maintenance technical report" width="536" height="758" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-pump.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/PAKAR%20-%20Comprehensive%20Predictive%20Maintenance%20Evaluation%20%28English%29.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+
+                    <article class="research-card" aria-labelledby="title-landslide" data-field="geospatial" data-year="">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-landslide"><a href="projects/project-landslide.html">Semantic Segmentation for Landslide Mapping Using U-Net</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Research Project</span>
+                                    <span class="research-context">Computer Vision · UGM</span>
+                                </div>
+                                <p class="research-field">Geospatial AI &amp; Computer Vision</p>
+                                <p class="research-summary">Multi-channel satellite image segmentation for mapping landslides using the Landslide4Sense dataset.</p>
+                            </div>
+                            <a class="research-preview research-preview--landscape" href="assets/pdfs/Semantic%20Segmentation%20for%20Landslide%20Mapping.pdf" target="_blank" rel="noopener" aria-label="Preview document for Semantic Segmentation for Landslide Mapping Using U-Net">
+                                <img src="assets/images/research-previews/landslide.webp" alt="Preview of the project document" width="450" height="254" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-landslide.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/Semantic%20Segmentation%20for%20Landslide%20Mapping.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+
+                    <article class="research-card" aria-labelledby="title-turtlebot" data-field="robotics" data-year="">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-turtlebot"><a href="projects/project-turtlebot.html">Autonomous Disaster Response Robot Using TurtleBot3</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Robotics Project</span>
+                                    <span class="research-context">ROS2 · Gazebo</span>
+                                </div>
+                                <p class="research-field">Robotics &amp; Autonomous Systems</p>
+                                <p class="research-summary">Autonomous navigation, obstacle avoidance and emergency marker detection using Behavior Trees in simulation.</p>
+                            </div>
+                            <a class="research-preview research-preview--landscape" href="assets/pdfs/ADR%20Response%20Robot%20TurtleBot3.pdf" target="_blank" rel="noopener" aria-label="Preview document for Autonomous Disaster Response Robot Using TurtleBot3">
+                                <img src="assets/images/research-previews/turtlebot.webp" alt="Preview of the project document" width="450" height="254" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-turtlebot.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/ADR%20Response%20Robot%20TurtleBot3.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+
+                    <article class="research-card" aria-labelledby="title-lorawan" data-field="iot" data-year="2025">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-lorawan"><a href="projects/project-lorawan.html">Fault-Tolerant LoRaWAN Communication for Mining Early Warning Systems</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Technical Paper</span>
+                                    <span class="research-context">UGM · 2025</span>
+                                </div>
+                                <p class="research-field">Industrial IoT &amp; Communication</p>
+                                <p class="research-summary">A resilient communication architecture with redundant gateways, local buffering and fallback links for remote mining sites.</p>
+                            </div>
+                            <a class="research-preview" href="assets/pdfs/Design%20of%20a%20Fault-Tolerant%20LoRaWAN%20Communication%20System%20for%20a%20Mining%20Early%20Warning%20System.pdf" target="_blank" rel="noopener" aria-label="Preview document for Fault-Tolerant LoRaWAN Communication for Mining Early Warning Systems">
+                                <img src="assets/images/research-previews/lorawan.webp" alt="Preview of the project document" width="348" height="451" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-lorawan.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/Design%20of%20a%20Fault-Tolerant%20LoRaWAN%20Communication%20System%20for%20a%20Mining%20Early%20Warning%20System.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+
+                    <article class="research-card" aria-labelledby="title-valve" data-field="industrial" data-year="2024">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-valve"><a href="projects/project-valve.html">Advancements in Valve Actuator Technologies for Offshore Platforms</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Technical Review</span>
+                                    <span class="research-context">UGM · 2024</span>
+                                </div>
+                                <p class="research-field">Control &amp; Instrumentation</p>
+                                <p class="research-summary">Comparative review of hydraulic, pneumatic, electric and electro-hydraulic actuators for offshore and subsea systems.</p>
+                            </div>
+                            <a class="research-preview" href="assets/pdfs/Advancement%20in%20Valve%20Actuator.pdf" target="_blank" rel="noopener" aria-label="Preview document for Advancements in Valve Actuator Technologies for Offshore Platforms">
+                                <img src="assets/images/research-previews/valve.webp" alt="Preview of the project document" width="348" height="451" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-valve.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/Advancement%20in%20Valve%20Actuator.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+
+                    <article class="research-card" aria-labelledby="title-svm" data-field="computational" data-year="2025">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-svm"><a href="projects/project-svm.html">Gradient Projection Method in SVM Quadratic Programming</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Theoretical Paper</span>
+                                    <span class="research-context">Waseda University · 2025</span>
+                                </div>
+                                <p class="research-field">Computational Science &amp; Optimization</p>
+                                <p class="research-summary">An investigation of constrained optimization methods for support vector machine training and warm-start scenarios.</p>
+                            </div>
+                            <a class="research-preview" href="assets/pdfs/Investigation%20of%20Gradient%20Projection%20Method%20in%20Quadratic%20Programming%20Solutions%20on%20Support%20Vector%20Machines%20%28SVM%29.pdf" target="_blank" rel="noopener" aria-label="Preview document for Gradient Projection Method in SVM Quadratic Programming">
+                                <img src="assets/images/research-previews/svm.webp" alt="Preview of the project document" width="348" height="451" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-svm.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/Investigation%20of%20Gradient%20Projection%20Method%20in%20Quadratic%20Programming%20Solutions%20on%20Support%20Vector%20Machines%20%28SVM%29.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+
+                    <article class="research-card" aria-labelledby="title-prefix" data-field="computational" data-year="2025">
+                        <div class="research-card__top">
+                            <div class="research-card__text">
+                                <h3 id="title-prefix"><a href="projects/project-prefix.html">Analysis of Prefix Front Coding for Dictionary Compression</a></h3>
+                                <div class="research-card__meta">
+                                    <span class="research-type">Technical Analysis</span>
+                                    <span class="research-context">Waseda University · 2025</span>
+                                </div>
+                                <p class="research-field">Computational Science &amp; Algorithms</p>
+                                <p class="research-summary">Algorithmic analysis of front coding, block-based compression and their trade-offs in information retrieval systems.</p>
+                            </div>
+                            <a class="research-preview" href="assets/pdfs/Analysis%20of%20Prefix%20Front%20Coding.pdf" target="_blank" rel="noopener" aria-label="Preview document for Analysis of Prefix Front Coding for Dictionary Compression">
+                                <img src="assets/images/research-previews/prefix.webp" alt="Preview of the project document" width="319" height="450" loading="lazy" decoding="async">
+                            </a>
+                        </div>
+                        <div class="research-card__actions">
+                            <a class="research-view" href="projects/project-prefix.html">View project <span aria-hidden="true">↗</span></a>
+                            <a class="research-download" href="assets/pdfs/Analysis%20of%20Prefix%20Front%20Coding.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <section class="research-background" aria-labelledby="academic-title">
+            <div class="research-profile">
+                <img src="assets/images/profile.png" alt="Naufal Bagas Ganefriady" width="1254" height="1254" loading="lazy" decoding="async">
+                <div>
+                    <h2 id="academic-title">Academic Background</h2>
+                    <a class="research-view" href="about.html">Full profile <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="research-education">
+                <div>
+                    <h3>Electronics &amp; Instrumentation</h3>
+                    <p>Universitas Gadjah Mada, Indonesia</p>
+                </div>
+                <div>
+                    <h3>Computer Science &amp; Communications Engineering</h3>
+                    <p>Waseda University, Japan</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="main-footer">
         <div class="footer-content">
             <div class="footer-logo">N. B. Ganefriady</div>
             <p>&copy; 2026 Naufal Bagas Ganefriady. All rights reserved.</p>
-            <p style="margin-top:0.4rem;">Hosted on <a href="https://pages.github.com" target="_blank">GitHub Pages</a>
-            </p>
+            <p>Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
         </div>
     </footer>
-
-    <script>
-                function moveSlide(btn, direction) {
-            const slider = btn.parentElement.querySelector('.slider');
-            const slideWidth = slider.clientWidth;
-            let currentIndex = Math.round(slider.scrollLeft / slideWidth);
-            let nextIndex = currentIndex + direction;
-            slider.scrollTo({ left: nextIndex * slideWidth, behavior: 'smooth' });
-        });
-        }
-
-        // Auto-slide for the hero slider
-        window.addEventListener('load', () => {
-            const heroSliderContainer = document.querySelector('.featured-story .slider-container');
-            if (heroSliderContainer) {
-                const slider = heroSliderContainer.querySelector('.slider');
-                const nextBtn = heroSliderContainer.querySelector('.slider-next');
-
-                setInterval(() => {
-                    // Check if we reached the end of the scroll
-                    const maxScrollLeft = slider.scrollWidth - slider.clientWidth;
-                    if (slider.scrollLeft >= maxScrollLeft - 15) {
-                        // Scroll back to the beginning
-                        slider.scrollTo({ left: 0, behavior: 'smooth' });
-                    } else {
-                        // Scroll to next slide
-                        if (nextBtn) nextBtn.click();
-                    }
-                }, 3000);
-            }
-        });
-
-    </script>
-
-    <script>
-        // Page Transitions
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('a').forEach(link => {
-                if (link.hostname === window.location.hostname && link.target !== "_blank" && !link.href.includes('#')) {
-                    link.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        const target = this.href;
-                        document.body.classList.add('fade-out');
-                        setTimeout(() => {
-                            window.location.href = target;
-                        }, 350);
-                    });
-                }
-            });
-        });
-    </script>
-
+    <script src="assets/designer.js"></script>
+    <script src="assets/research-home.js"></script>
 </body>
-
 </html>

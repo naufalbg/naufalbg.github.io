@@ -1,516 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Semantic Segmentation for Barren Land - Naufal Bagas Ganefriady</title>
+    <title>Barren Land Semantic Segmentation Using SegFormer Variants and Mask2Former — Naufal Bagas Ganefriady</title>
+    <meta name="description" content="This thesis research examines how model architecture and computational cost influence the segmentation of barren land from satellite imagery. Four transformer-based architectures were evaluated on a binary segmentation task derived from DeepGlobe 2018. The pipeline includes data preparation, model training, quantitative evaluation and dynamic INT8 post-training quantization. SegFormer-B0 achieved a test mIoU of 0.8034 while producing a quantized model of approximately 7.31 MB, giving the strongest accuracy–efficiency trade-off among the tested configurations.">
     <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-color: #ffffff;
-            --bg-secondary: #f4f4f4;
-            --text-primary: #000000;
-            --text-secondary: #222222;
-            --accent-color: #b32a2a;
-            --border-color: #e0e0e0;
-            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --container-width: 800px;
-            --header-width: 1200px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-ui);
-            color: var(--text-primary);
-            background-color: var(--bg-color);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-         zoom: 0.8;}
-
-        a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        .main-header {
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            max-width: var(--header-width);
-            margin: 0 auto;
-        }
-
-        .header-left,
-        .header-right {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .header-right {
-            justify-content: flex-end;
-        }
-
-        .header-center {
-            flex: 2;
-            text-align: center;
-        }
-
-        .logo h1 {
-            font-family: var(--font-serif);
-            font-weight: 700;
-            font-size: 1.8rem;
-            letter-spacing: -0.01em;
-            color: var(--text-primary);
-        }
-
-        .header-link {
-            font-size: 0.85rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-secondary);
-        }
-
-        .header-link:hover {
-            color: var(--text-primary);
-        }
-
-        .subscribe-btn {
-            background-color: var(--text-primary);
-            color: #fff;
-            padding: 0.6rem 1.2rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-radius: 2px;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
-
-        .subscribe-btn:hover {
-            background-color: #333;
-            color: #fff;
-        }
-
-        .article-wrapper {
-            max-width: var(--container-width);
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        .article-category {
-            display: inline-block;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--accent-color);
-            margin-bottom: 1rem;
-        }
-
-        .article-title {
-            font-family: var(--font-serif);
-            font-size: 3rem;
-            line-height: 1.1;
-            margin-bottom: 2rem;
-            color: var(--text-primary);
-        }
-
-        .slider-container {
-            position: relative;
-            width: 100%;
-            margin-bottom: 3rem;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            overflow: hidden;
-            background: #fafafa;
-        }
-
-        .slider {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .slide {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-            height: 500px;
-        }
-
-        .slide img {
-            max-height: 100%;
-            max-width: 100%;
-            object-fit: contain;
-        }
-
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 10;
-            transition: background 0.2s;
-        }
-
-        .slider-btn:hover {
-            background: #fff;
-        }
-
-        .slider-prev {
-            left: 10px;
-        }
-
-        .slider-next {
-            right: 10px;
-        }
-
-        .article-content {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        .article-content p {
-            margin-bottom: 1.5rem;
-        }
-
-        .download-box {
-            margin-top: 3rem;
-            padding: 2rem;
-            background: var(--bg-secondary);
-            border-radius: 4px;
-            border: 1px solid var(--border-color);
-        }
-
-        .download-box h3 {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #fff;
-            background: var(--text-primary);
-            padding: 0.8rem 1.5rem;
-            border-radius: 2px;
-            transition: background 0.2s;
-        }
-
-        .download-btn:hover {
-            background: #333;
-        }
-
-        .main-footer {
-            background-color: #000;
-            color: #fff;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .footer-logo {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .footer-content p {
-            font-size: 0.85rem;
-            color: #888;
-        }
-
-        .article-content p:first-of-type::first-letter {
-            float: left;
-            font-size: 3.5rem;
-            line-height: 0.8;
-            padding-right: 0.5rem;
-            padding-top: 0.5rem;
-            font-family: var(--font-serif);
-            font-weight: 700;
-            color: var(--accent-color);
-        }
-
-        .article-content {
-            font-size: 1.15rem;
-            letter-spacing: -0.01em;
-        }
-
-        /* Project Sliders */
-        .slider-container {
-            position: relative;
-            width: 100%;
-            border-radius: 4px;
-            overflow: hidden;
-            background: #fafafa;
-        }
-
-        .slider {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .slide {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .slide img {
-            width: 100%;
-            object-fit: contain;
-            display: block;
-            max-height: 500px;
-            background: #f8f9fb;
-        }
-
-        .story-card .slide img {
-            max-height: 250px;
-            background: #f8f9fb;
-        }
-
-        .featured-story .slide img {
-            max-height: 500px;
-            background: #fafafa;
-        }
-
-        .article-content {
-            margin-top: 2rem;
-        }
-
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 10;
-            font-size: 0.8rem;
-            transition: background 0.2s;
-        }
-
-        .slider-btn:hover {
-            background: #fff;
-        }
-
-        .slider-prev {
-            left: 5px;
-        }
-
-        .slider-next {
-            right: 5px;
-        }
-
-
-        /* Page Transitions */
-        body {
-            animation: fadeIn 0.4s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
-        }
-
-        body.fade-out {
-            animation: fadeOut 0.4s ease-in-out forwards;
-        }
-
-        @keyframes fadeOut {
-            from {
-                opacity: 1;
-            }
-
-            to {
-                opacity: 0;
-            }
-        }
-    </style>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/designer.css">
 </head>
-
-<body>
+<body class="research-home portfolio-detail">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="main-header">
-        <div class="header-top">
-            <div class="header-left" style="display: flex; gap: 2rem; align-items: center;">
-                <a href="../index.html" class="logo" style="text-decoration: none; color: var(--text-primary);">
-                    <h1 style="font-size: 1.25rem;">Naufal Bagas Ganefriady</h1>
-                </a>
-                <a href="../index.html" class="header-link">← Back</a>
-            </div>
+        <nav class="header-top" aria-label="Primary">
+            <div class="header-left"><a class="logo" href="../index.html"><span class="logo-name">Naufal Bagas Ganefriady</span></a></div>
             <div class="header-right">
-                <a href="../about.html" class="header-link">About</a><a
-                    href="mailto:naufalbagasganefriady@mail.ugm.ac.id" class="subscribe-btn">Contact Me</a>
+                <a href="../index.html#projects" class="header-link" aria-current="location">Research</a>
+                <a href="../about.html" class="header-link">About</a>
+                <a href="https://www.linkedin.com/in/naufalbagasg" class="header-link" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="mailto:naufal.b.ganefriady@gmail.com" class="subscribe-btn">Contact</a>
             </div>
-        </div>
+        </nav>
     </header>
-
-    <main class="article-wrapper">
-        <span class="article-category" data-aos="fade-in">Computer Vision</span>
-        <h1 class="article-title" data-aos="fade-up">Semantic Segmentation for Barren Land</h1>
-
-        <div class="slider-container" data-aos="fade-up" data-aos-delay="200" style="margin-bottom: 3rem;">
-            <button class="slider-btn slider-prev" onclick="moveSlide(this, -1)">❮</button>
-            <div class="slider">
-                <div class="slide"><img src="../assets/images/Barren-land/cover-barren.png" alt="Project Image"></div>
-                <div class="slide"><img src="../assets/images/Barren-land/slide-2.png" alt="Project Image"></div>
-                <div class="slide"><img src="../assets/images/Barren-land/slide-3.png" alt="Project Image"></div>
-                <div class="slide"><img src="../assets/images/Barren-land/slide-4.png" alt="Project Image"></div>
-            </div>
-            <button class="slider-btn slider-next" onclick="moveSlide(this, 1)">❯</button>
-        </div>
-
-        <div class="article-content" data-aos="fade-up" data-aos-delay="300">
-            <p>One of my recent projects focused on applying deep learning to satellite imagery for barren land semantic
-                segmentation. The main objective was to develop a complete segmentation pipeline capable of identifying
-                barren areas from the DeepGlobe 2018 dataset.</p>
-
-            <p>Rather than testing only a single architecture, I wanted to understand how different Transformer-based
-                segmentation models perform under the same problem. I therefore implemented and compared SegFormer-B0,
-                SegFormer-B2, SegFormer-B5, and Mask2Former.</p>
-
-            <p>SegFormer-B0 achieved the best test mIoU at 0.8034, despite being the smallest model. More importantly,
-                after INT8 post-training quantization, its performance degradation was only 0.12 percentage points,
-                producing a model of approximately 7.3 MB. All four models remained within the project's defined
-                threshold for edge feasibility.</p>
-        </div>
-
-        <div class="download-box" data-aos="zoom-in" data-aos-delay="100">
-            <h3>Read the full paper</h3>
-            <p style="margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 0.95rem;">Download the original
-                PDF to view the complete methodology, results, and architectural details.</p>
-            <a href="../assets/pdfs/Barren Land Semantic Segmentation Pipeline Using SegFormer Variants and Mask2Former on DeepGlobe 2018 Dataset.pdf"
-                download class="download-btn">
-                Download PDF
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="margin-left: 8px;">
-                    <path
-                        d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5" />
-                    <path
-                        d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z" />
-                </svg>
-            </a>
+    <main class="content-wrapper detail-page" id="main-content" tabindex="-1">
+<nav class="detail-breadcrumb" aria-label="Breadcrumb"><a href="../index.html#projects">Research &amp; Projects</a><span aria-hidden="true">/</span><span>Geospatial AI &amp; Computer Vision</span></nav>
+        <div class="detail-layout">
+            <aside class="detail-toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#abstract" aria-current=location>Abstract</a></li><li><a href="#introduction">Introduction</a></li><li><a href="#dataset">Dataset and preparation</a></li><li><a href="#method">Methodology</a></li><li><a href="#results">Benchmark results</a></li><li><a href="#quantization">Post-training quantization and limitations</a></li><li><a href="#source">Project source</a></li></ul></nav></aside>
+            <article class="detail-reading">
+                <header class="detail-heading">
+                    <div class="detail-kicker"><span class="research-type">Thesis research</span><span>August 2026</span></div>
+                    <h1>Barren Land Semantic Segmentation Using SegFormer Variants and Mask2Former</h1>
+                    <p class="detail-byline">Naufal Bagas Ganefriady</p>
+                    <p class="detail-affiliation">Universitas Gadjah Mada · Waseda University research exchange</p>
+                    <div class="detail-actions"><a href="../assets/pdfs/Barren%20Land%20Semantic%20Segmentation%20Pipeline%20Using%20SegFormer%20Variants%20and%20Mask2Former%20on%20DeepGlobe%202018%20Dataset.pdf" download class="detail-primary">Download PDF <span aria-hidden="true">↓</span></a><a href="../assets/pdfs/Barren%20Land%20Semantic%20Segmentation%20Pipeline%20Using%20SegFormer%20Variants%20and%20Mask2Former%20on%20DeepGlobe%202018%20Dataset.pdf" target="_blank" rel="noopener" class="detail-secondary">Read original <span aria-hidden="true">↗</span></a></div>
+                </header>
+                <section id="abstract" class="detail-section"><h2>Abstract</h2><p>This thesis research examines how model architecture and computational cost influence the segmentation of barren land from satellite imagery. Four transformer-based architectures were evaluated on a binary segmentation task derived from DeepGlobe 2018. The pipeline includes data preparation, model training, quantitative evaluation and dynamic INT8 post-training quantization. SegFormer-B0 achieved a test mIoU of 0.8034 while producing a quantized model of approximately 7.31 MB, giving the strongest accuracy–efficiency trade-off among the tested configurations.</p></section>
+                <section id="introduction" class="detail-section">
+                    <h2><span class="section-number">1.</span> Introduction</h2>
+                    <p>Mapping bare ground from earth-observation data can support land-use analysis, mining-related environmental monitoring and the assessment of landscape changes. Large vision transformers offer strong representation capacity, but computational constraints influence how practical they are for repeated inference. This project was motivated by the need to compare accuracy, inference cost and model size within one pipeline, including hardware constraints encountered during undergraduate research.</p>
+                </section>
+                <section id="dataset" class="detail-section">
+                    <h2><span class="section-number">2.</span> Dataset and preparation</h2>
+                    <p>The report describes 2,509 image patches of 512 × 512 pixels extracted from 803 DeepGlobe 2018 satellite images. The target is a binary mask separating barren land from background. The documented train, validation and test split is 70:15:15, with 300 test patches used in the reported evaluation. Normalization, patch extraction and mask processing are shared across the model families. Maintaining image-level separation between splits is important when training on patches derived from larger scenes.</p>
+                </section>
+                <section id="method" class="detail-section">
+                    <h2><span class="section-number">3.</span> Methodology</h2>
+                    <p>SegFormer-B0, B2 and B5 provide progressively different model capacities within the same architecture family. Mask2Former uses a mask-query approach and provides a separate architectural comparison. Training was conducted on Apple M1 Pro using MPS and float32. The report documents checkpointing, learning-rate scheduling, and implementation fixes related to MPS memory and tensor handling.</p>
+                    <p>The pipeline combines pixel-level binary cross-entropy with Dice loss to account for both classification and spatial overlap.</p>
+                    <figure class="detail-equation"><div class="equation-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Combined segmentation loss"><mrow><msub><mi>L</mi><mtext>total</mtext></msub><mo>=</mo><msub><mi>L</mi><mtext>BCE</mtext></msub><mo>+</mo><msub><mi>L</mi><mtext>Dice</mtext></msub></mrow></math></div><figcaption>Combined segmentation loss. The report implements a combined BCE–Dice objective. The Dice term rewards overlap between predicted masks and ground truth.</figcaption></figure>
+                    <figure class="detail-equation"><div class="equation-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Intersection over union and mean IoU"><mrow><mi>IoU</mi><mo>=</mo><mfrac><mi>TP</mi><mrow><mi>TP</mi><mo>+</mo><mi>FP</mi><mo>+</mo><mi>FN</mi></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>mIoU</mi><mo>=</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><munderover><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></munderover><msub><mi>IoU</mi><mi>c</mi></msub></mrow></math></div><figcaption>Intersection over union and mean IoU. TP, FP and FN refer to correctly detected, falsely detected and missed pixels of a class. C is the number of evaluated classes.</figcaption></figure>
+                    <figure class="detail-figure"><a class="detail-figure-link" href="../assets/images/Barren-land/slide-3.png" target="_blank" rel="noopener"><img src="../assets/images/Barren-land/slide-3.png" alt="Test predictions and reference masks from the segmentation experiments." width="1266" height="1814" loading="lazy" decoding="async"></a><figcaption>Figure 1. Test predictions and reference masks from the segmentation experiments.</figcaption></figure>
+                </section>
+                <section id="results" class="detail-section">
+                    <h2><span class="section-number">4.</span> Benchmark results</h2>
+                    <div class="detail-table-wrap"><table class="detail-table"><caption>Reported test results. The inference benchmark uses MPS, batch size 1 and 512 × 512 inputs.</caption><thead><tr><th scope="col">Architecture</th><th scope="col">Params (M)</th><th scope="col">Test mIoU</th><th scope="col">Recall</th><th scope="col">MPS FPS</th></tr></thead><tbody><tr><th scope=row>SegFormer-B0</th><td>3.71</td><td>0.8034</td><td>0.8518</td><td>42.2</td></tr><tr><th scope=row>SegFormer-B2</th><td>27.35</td><td>0.8011</td><td>0.8490</td><td>6.0</td></tr><tr><th scope=row>SegFormer-B5</th><td>84.59</td><td>0.7660</td><td>0.8596</td><td>4.3</td></tr><tr><th scope=row>Mask2Former</th><td>47.40</td><td>0.7481</td><td>0.8702</td><td>5.2</td></tr></tbody></table></div>
+                    <p>The smallest model produced the highest mIoU, while Mask2Former achieved the highest recall. B2 was close to B0 in overlap accuracy. These findings describe the specific dataset and training configurations used in this study. Larger models were trained using smaller batch sizes due to memory constraints, which affects the fairness of the comparison.</p>
+                </section>
+                <section id="quantization" class="detail-section">
+                    <h2><span class="section-number">5.</span> Post-training quantization and limitations</h2>
+                    <p>Dynamic INT8 quantization was applied to linear layers and evaluated on CPU. For B0, storage decreased from 14.17 MB to 7.31 MB, and mIoU changed from 0.8034 to 0.8023. All four models remained below the study’s specified degradation threshold. Actual throughput on a dedicated edge device remains to be benchmarked, because the CPU and MPS results are hardware-specific.</p>
+                    <figure class="detail-equation"><div class="equation-line"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Model compression ratio"><mrow><msub><mi>R</mi><mtext>compression</mtext></msub><mo>=</mo><mfrac><msub><mi>S</mi><mtext>FP32</mtext></msub><msub><mi>S</mi><mtext>INT8</mtext></msub></mfrac></mrow></math></div><figcaption>Model compression ratio. For SegFormer-B0, the storage compression ratio is approximately 1.94×.</figcaption></figure>
+                    <figure class="detail-figure"><a class="detail-figure-link" href="../assets/images/Barren-land/slide-4.png" target="_blank" rel="noopener"><img src="../assets/images/Barren-land/slide-4.png" alt="Quantization and accuracy comparison across the evaluated models." width="1290" height="1804" loading="lazy" decoding="async"></a><figcaption>Figure 3. Quantization and accuracy comparison across the evaluated models.</figcaption></figure>
+                    <p>A natural continuation is to repeat the experiment with matched batch sizes and multiple splits, perform target-device benchmarking, and assess robustness across geographic regions.</p>
+                </section>
+                <section id="source" class="detail-section detail-source"><h2>Project source</h2><p>Technical report, Chapters 2–6 (especially Tables 4.1–4.2 and 5.2–5.3).</p><p><a href="../assets/pdfs/Barren%20Land%20Semantic%20Segmentation%20Pipeline%20Using%20SegFormer%20Variants%20and%20Mask2Former%20on%20DeepGlobe%202018%20Dataset.pdf" target="_blank" rel="noopener">Read the original project document (PDF) ↗</a></p><p><a href="project-mixffn.html">Related follow-up: Decoder Width and Mix-FFN Capacity in SegFormer-B0 for Efficient Latency ↗</a></p></section>
+            </article>
+            <aside class="detail-side" aria-label="Project materials">
+                <div class="detail-side-block"><h2>Original document</h2><a class="detail-document" href="../assets/pdfs/Barren%20Land%20Semantic%20Segmentation%20Pipeline%20Using%20SegFormer%20Variants%20and%20Mask2Former%20on%20DeepGlobe%202018%20Dataset.pdf" target="_blank" rel="noopener"><img src="../assets/images/research-previews/barren.webp" alt="Preview of original project document" width="319" height="450" decoding="async"></a><a class="detail-secondary" href="../assets/pdfs/Barren%20Land%20Semantic%20Segmentation%20Pipeline%20Using%20SegFormer%20Variants%20and%20Mask2Former%20on%20DeepGlobe%202018%20Dataset.pdf" download>Download PDF ↓</a></div>
+                <div class="detail-side-block"><h2>Project figures (3)</h2><div class="detail-figure-grid"><figure><a class="detail-thumb" href="../assets/images/Barren-land/slide-3.png" target="_blank" rel="noopener"><img src="../assets/images/Barren-land/slide-3.png" alt="Test predictions and reference masks from the segmentation experiments." width="1266" height="1814" loading="lazy" decoding="async"></a><figcaption>Figure 1</figcaption></figure><figure><a class="detail-thumb" href="../assets/images/Barren-land/slide-2.png" target="_blank" rel="noopener"><img src="../assets/images/Barren-land/slide-2.png" alt="Architecture comparison and training configuration documented in the report." width="1254" height="1806" loading="lazy" decoding="async"></a><figcaption>Figure 2</figcaption></figure><figure><a class="detail-thumb" href="../assets/images/Barren-land/slide-4.png" target="_blank" rel="noopener"><img src="../assets/images/Barren-land/slide-4.png" alt="Quantization and accuracy comparison across the evaluated models." width="1290" height="1804" loading="lazy" decoding="async"></a><figcaption>Figure 3</figcaption></figure></div></div>
+                <div class="detail-side-block detail-project-info"><h2>Project information</h2><dl><dt>Field</dt><dd>Geospatial AI &amp; Computer Vision</dd><dt>Type</dt><dd>Thesis research</dd><dt>Context</dt><dd>August 2026</dd></dl></div>
+            </aside>
         </div>
     </main>
-
     <footer class="main-footer">
-        <div class="footer-content">
-            <div class="footer-logo">N. B. Ganefriady</div>
-            <p>&copy; 2026 Naufal Bagas Ganefriady. All rights reserved.</p>
-        </div>
+        <div class="footer-content"><span class="footer-logo">N. B. Ganefriady</span><p>&copy; 2026 Naufal Bagas Ganefriady. All rights reserved.</p></div>
     </footer>
-
-    <script>
-        function moveSlide(direction) {
-            const slider = document.getElementById('imageSlider');
-            const slideWidth = slider.clientWidth;
-            slider.scrollBy({ left: direction * (slideWidth + 10), behavior: 'smooth' });
-        }
-    </script>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 50
-        });
-    </script>
-
-    <script>
-        // Page Transitions
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('a').forEach(link => {
-                if (link.hostname === window.location.hostname && link.target !== "_blank" && !link.href.includes('#')) {
-                    link.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        const target = this.href;
-                        document.body.classList.add('fade-out');
-                        setTimeout(() => {
-                            window.location.href = target;
-                        }, 350);
-                    });
-                }
-            });
-        });
-    </script>
-
+    <script src="../assets/designer.js"></script>
+    <script src="../assets/research-detail.js"></script>
 </body>
-
 </html>
