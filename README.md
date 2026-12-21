@@ -10,8 +10,6 @@ I hope this collection reflects the technical skills I have developed and also m
 
 Most of the contents in this repository focus on individual research, engineering projects, and analytical works spanning various disciplines, including electronics, instrumentation, control systems, robotics, computer vision, machine learning, and industrial applications.
 
-As a final-year Electronics and Instrumentation student, I am currently building a long-term career path within the energy sector, particularly in oil and gas, mining, and broader industrial energy systems.
-
 Feel free to explore the projects available here, ask questions, or reach out if any of the work resonates with your interests. I am always open to discussions, collaborations, and opportunities to learn from professionals, researchers, and fellow engineers.
 
 You can connect with me through:
